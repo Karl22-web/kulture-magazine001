@@ -1,0 +1,76 @@
+---
+import Site from "../layouts/Site.astro";
+import GalleryGrid from "../components/GalleryGrid.astro";
+import { getGalleries } from "../lib/content";
+
+const lens = await getGalleries("lens");
+const cue = await getGalleries("cue");
+const sections = [
+	{ key: "lens", label: "Kulture Lens", galleries: lens },
+	{ key: "cue", label: "Kulture Cue", galleries: cue },
+];
+---
+
+<Site
+	title="Lens & Cue — The Kulture Magazine"
+	description="Arts, film & photography: a visual library designed and compiled by Kulture Magazine."
+	image="/images/lens/img-003.jpg"
+>
+	<section class="section">
+		<div class="container">
+			<div class="section-head">
+				<div>
+					<p class="eyebrow">Arts | Film | Photography</p>
+					<h1 class="section-title">Lens &amp; Cue.</h1>
+				</div>
+				<p class="meta">Visual libraries designed &amp; compiled by Kulture. Open any image to zoom into hi-resolution detail.</p>
+			</div>
+
+			<div class="filters" role="group" aria-label="Filter library">
+				<button type="button" class="filter" data-section="" aria-pressed="true">All</button>
+				{
+					sections.map((s) => (
+						<button type="button" class="filter" data-section={s.key} aria-pressed="false">
+							{s.label}
+						</button>
+					))
+				}
+			</div>
+
+			{
+				sections.map((s) =>
+					s.galleries.map((gallery) => (
+						<div class="gallery-block" data-group={s.key}>
+							<div class="gallery-block-head">
+								<h2 class="gallery-block-title">{gallery.data.title}</h2>
+								{gallery.data.link && (
+									<a class="text-link" href={gallery.data.link} target="_blank" rel="noopener noreferrer">
+										{s.label} on Instagram
+									</a>
+								)}
+							</div>
+							{gallery.data.description && (
+								<p class="gallery-block-desc">{gallery.data.description}</p>
+							)}
+							<GalleryGrid gallery={gallery} group="library" />
+						</div>
+					)),
+				)
+			}
+		</div>
+	</section>
+</Site>
+
+<script>
+	const buttons = document.querySelectorAll<HTMLButtonElement>("[data-section]");
+	const blocks = document.querySelectorAll<HTMLElement>("[data-group]");
+	buttons.forEach((btn) =>
+		btn.addEventListener("click", () => {
+			const key = btn.dataset.section;
+			buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+			blocks.forEach((block) => {
+				block.hidden = !!key && block.dataset.group !== key;
+			});
+		}),
+	);
+</script>

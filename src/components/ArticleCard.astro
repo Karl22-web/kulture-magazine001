@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatDate } from "../lib/content";
+
+interface Props {
+	article: CollectionEntry<"articles">;
+	size?: "lg" | "md";
+}
+
+const { article, size = "md" } = Astro.props;
+const { title, kicker, description, date, image, tags } = article.data;
+---
+
+<article class={`article-card article-card--${size}`} data-reveal data-tags={(tags ?? []).join("|")}>
+	<a href={`/articles/${article.id}`} class="article-card-link">
+		<div class="article-card-media">
+			<img src={image} alt="" loading="lazy" decoding="async" />
+		</div>
+		<div class="article-card-body">
+			{kicker && <p class="eyebrow">{kicker}</p>}
+			<h3 class="article-card-title">{title}</h3>
+			<p class="article-card-desc">{description}</p>
+			<p class="meta">
+				<time datetime={date.toISOString()}>{formatDate(date)}</time>
+			</p>
+		</div>
+	</a>
+</article>

@@ -1,0 +1,71 @@
+---
+import { getEntry, render } from "astro:content";
+import Site from "../layouts/Site.astro";
+import ArticleCard from "../components/ArticleCard.astro";
+import { getPublishedArticles } from "../lib/content";
+
+const author = await getEntry("authors", "karl");
+if (!author) throw new Error("Missing .v0-cms/authors/karl.md");
+const { Content } = await render(author);
+const { name, role, avatar, cover, portrait, whatsapp } = author.data;
+const articles = (await getPublishedArticles()).filter((a) => a.data.author === author.id);
+---
+
+<Site title={`${name} — The Kulture Magazine`} description={`About ${name}, ${role ?? "author"} at Kulture Magazine.`} image={portrait}>
+	<section class="author-hero" aria-labelledby="author-name">
+		{cover && <img class="author-hero-bg" src={cover} alt="" />}
+		<div class="container author-hero-inner">
+			{avatar && <img class="author-avatar" src={avatar} alt="" />}
+			<p class="eyebrow" style="color: inherit">{role}</p>
+			<h1 id="author-name" class="author-name">{name}</h1>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container author-grid">
+			{
+				portrait && (
+					<button
+						type="button"
+						class="gallery-button"
+						data-lightbox="author"
+						data-src={portrait}
+						data-alt={`${name} with artwork`}
+						data-reveal
+					>
+						<img src={portrait} alt={`${name} with artwork`} loading="lazy" />
+					</button>
+				)
+			}
+			<div class="story-text">
+				<div class="prose lead">
+					<Content />
+				</div>
+				{
+					whatsapp && (
+						<div>
+							<a class="button-link" href={whatsapp} target="_blank" rel="noopener noreferrer">
+								Message on WhatsApp <span class="arrow" aria-hidden="true">&rarr;</span>
+							</a>
+						</div>
+					)
+				}
+			</div>
+		</div>
+	</section>
+
+	{
+		articles.length > 0 && (
+			<section class="section" aria-labelledby="by-title">
+				<div class="container">
+					<div class="section-head">
+						<h2 id="by-title" class="section-title">Articles by {name}</h2>
+					</div>
+					<div class="article-grid">
+						{articles.map((a) => <ArticleCard article={a} />)}
+					</div>
+				</div>
+			</section>
+		)
+	}
+</Site>

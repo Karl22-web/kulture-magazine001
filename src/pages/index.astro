@@ -1,50 +1,153 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import Site from "../layouts/Site.astro";
+import ArticleCard from "../components/ArticleCard.astro";
+import GalleryGrid from "../components/GalleryGrid.astro";
+import {
+	getGalleries,
+	getPublishedArticles,
+	getSettings,
+	paragraphs,
+} from "../lib/content";
+
+const settings = await getSettings();
+const articles = await getPublishedArticles();
+const featured = articles.find((a) => a.data.featured) ?? articles[0];
+const rest = articles.filter((a) => a !== featured);
+const storyGalleries = await getGalleries("story");
+const [lensPreview] = await getGalleries("lens-preview");
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to build
-				a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to <a href="https://docs.astro.build/"
-					>read the docs
-				</a> or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out <a
-					href="https://github.com/Charca/astro-blog-template"
-					>astro-blog-template
-				</a> by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
-</html>
+<Site title={settings.title} description={settings.tagline} image={settings.heroImage}>
+	<section class="hero" aria-labelledby="hero-title">
+		<img
+			class="hero-img"
+			src={settings.heroImage}
+			alt="A figure in a red dress walks across a rooftop above the city"
+			fetchpriority="high"
+		/>
+		<div class="container hero-content">
+			<p class="hero-issue">Digital Magazine — Arts | Film | Photography</p>
+			<h1 id="hero-title" class="hero-title">
+				Kulture<span class="glyph" aria-hidden="true">𓅓</span>
+			</h1>
+			<div class="hero-row">
+				<p class="hero-tagline">{settings.tagline}</p>
+				<a class="button-link" href="/author">
+					Your author <span class="arrow" aria-hidden="true">&rarr;</span>
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="section" id="articles" aria-labelledby="articles-title">
+		<div class="container">
+			<div class="section-head">
+				<div>
+					<p class="eyebrow">Latest</p>
+					<h2 id="articles-title" class="section-title">Articles by Kulture.</h2>
+				</div>
+				<a class="text-link" href="/articles">All articles</a>
+			</div>
+			<div class="article-grid">
+				{featured && <ArticleCard article={featured} size="lg" />}
+				{rest.map((article) => <ArticleCard article={article} />)}
+			</div>
+		</div>
+	</section>
+
+	<section class="section" id="story" aria-labelledby="story-title">
+		<div class="container">
+			<div class="story-grid">
+				<figure class="story-figure" data-reveal>
+					<img src={settings.storyImage} alt="Kulture Magazine cover: Think Just Start" loading="lazy" />
+					<figcaption>Kulture Magazine — cover story</figcaption>
+				</figure>
+				<div class="story-text">
+					<p class="eyebrow">About</p>
+					<h2 id="story-title" class="section-title">
+						{settings.storyHeading.replace("𓅓", "")}
+					</h2>
+					<p class="lead">{settings.storyLead}</p>
+					<div class="prose-cols">
+						{paragraphs(settings.storyBody).map((p) => <p>{p}</p>)}
+					</div>
+					<div>
+						<a class="button-link" href={settings.instagram} target="_blank" rel="noopener noreferrer">
+							Digital Magazine <span class="arrow" aria-hidden="true">&rarr;</span>
+						</a>
+					</div>
+				</div>
+			</div>
+
+			{
+				storyGalleries.map((gallery) => (
+					<div class="gallery-block">
+						<div class="gallery-block-head">
+							<h3 class="gallery-block-title">{gallery.data.title}</h3>
+							{gallery.data.description && (
+								<p class="gallery-block-desc">{gallery.data.description}</p>
+							)}
+						</div>
+						<GalleryGrid gallery={gallery} group={`story-${gallery.id}`} variant="row" />
+					</div>
+				))
+			}
+
+			<div class="gallery-block">
+				<a class="button-link" href={settings.twitter} target="_blank" rel="noopener noreferrer" style="align-self: flex-start">
+					Quick Portfolios <span class="arrow" aria-hidden="true">&rarr;</span>
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="section" id="lens" aria-labelledby="lens-title">
+		<div class="container lens-teaser">
+			<div class="section-head">
+				<div>
+					<p class="eyebrow">Visual library</p>
+					<h2 id="lens-title" class="section-title">Lens &amp; Cue.</h2>
+				</div>
+				<a class="text-link" href="/lens">Open the library</a>
+			</div>
+			{lensPreview && <GalleryGrid gallery={lensPreview} group="lens-preview" />}
+			<a class="lens-cover" href="/lens" data-reveal>
+				<img src={settings.lensCover} alt="Painting of a woman in a vibrant patterned headwrap" loading="lazy" />
+				<span class="lens-cover-label">More at Kulture: Lens &amp; Cue &rarr;</span>
+			</a>
+		</div>
+	</section>
+
+	<section class="section groove" id="groove" aria-labelledby="groove-title">
+		<div class="container groove-grid">
+			<div class="groove-text">
+				<p class="eyebrow">Music × Visual art</p>
+				<h2 id="groove-title" class="section-title">{settings.grooveHeading}</h2>
+				<p class="lead">{settings.grooveLead}</p>
+				<div class="prose-cols">
+					{paragraphs(settings.grooveBody).map((p) => <p>{p}</p>)}
+				</div>
+				{
+					settings.grooveLink && (
+						<div>
+							<a class="button-link" href={settings.grooveLink} target="_blank" rel="noopener noreferrer">
+								See the covers <span class="arrow" aria-hidden="true">&rarr;</span>
+							</a>
+						</div>
+					)
+				}
+			</div>
+			<div data-reveal>
+				<button
+					type="button"
+					class="gallery-button"
+					data-lightbox="groove"
+					data-src={settings.grooveImage}
+					data-alt="Arts & Groove — album cover art feature"
+				>
+					<img src={settings.grooveImage} alt="Arts & Groove — album cover art feature" loading="lazy" />
+				</button>
+			</div>
+		</div>
+	</section>
+</Site>

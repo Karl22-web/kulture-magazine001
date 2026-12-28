@@ -1,16 +1,18 @@
 import rss from "@astrojs/rss";
-import { getCollection } from "astro:content";
-import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
+import { getPublishedArticles, getSettings } from "../lib/content";
 
 export async function GET(context) {
-	const posts = await getCollection("blog");
+	const settings = await getSettings();
+	const articles = await getPublishedArticles();
 	return rss({
-		title: SITE_TITLE,
-		description: SITE_DESCRIPTION,
+		title: settings.title,
+		description: settings.tagline,
 		site: context.site,
-		items: posts.map((post) => ({
-			...post.data,
-			link: `/blog/${post.id}/`,
+		items: articles.map((a) => ({
+			title: a.data.title,
+			description: a.data.description,
+			pubDate: a.data.date,
+			link: `/articles/${a.id}/`,
 		})),
 	});
 }

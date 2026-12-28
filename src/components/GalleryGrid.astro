@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+	gallery: CollectionEntry<"galleries">;
+	group: string;
+	variant?: "masonry" | "row";
+}
+
+const { gallery, group, variant = "masonry" } = Astro.props;
+---
+
+<ul class={`gallery gallery--${variant}`} role="list">
+	{
+		gallery.data.images.map((image) => (
+			<li class="gallery-item" data-reveal>
+				<button
+					type="button"
+					class="gallery-button"
+					data-lightbox={group}
+					data-src={image.src}
+					data-alt={image.alt}
+				>
+					<img src={image.src} alt={image.alt} loading="lazy" decoding="async" />
+				</button>
+			</li>
+		))
+	}
+</ul>
