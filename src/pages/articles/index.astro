@@ -1,0 +1,56 @@
+---
+import Site from "../../layouts/Site.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import { getPublishedArticles } from "../../lib/content";
+
+const articles = await getPublishedArticles();
+const tags = [...new Set(articles.flatMap((a) => a.data.tags ?? []))].sort();
+---
+
+<Site title="Articles — The Kulture Magazine" description="Essays, reportage and features on art, film and photography.">
+	<section class="section">
+		<div class="container">
+			<div class="section-head">
+				<div>
+					<p class="eyebrow">The archive</p>
+					<h1 class="section-title">Articles.</h1>
+				</div>
+				<p class="meta" data-count>{articles.length} stories</p>
+			</div>
+
+			<div class="filters" role="group" aria-label="Filter by topic">
+				<button type="button" class="filter" data-filter="" aria-pressed="true">All</button>
+				{
+					tags.map((tag) => (
+						<button type="button" class="filter" data-filter={tag} aria-pressed="false">
+							{tag}
+						</button>
+					))
+				}
+			</div>
+
+			<div class="article-grid">
+				{articles.map((article) => <ArticleCard article={article} />)}
+			</div>
+		</div>
+	</section>
+</Site>
+
+<script>
+	const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+	const cards = document.querySelectorAll<HTMLElement>(".article-card");
+	const count = document.querySelector("[data-count]");
+	buttons.forEach((btn) =>
+		btn.addEventListener("click", () => {
+			const tag = btn.dataset.filter!;
+			buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+			let shown = 0;
+			cards.forEach((card) => {
+				const match = !tag || (card.dataset.tags ?? "").split("|").includes(tag);
+				card.hidden = !match;
+				if (match) shown++;
+			});
+			if (count) count.textContent = `${shown} ${shown === 1 ? "story" : "stories"}`;
+		}),
+	);
+</script>
