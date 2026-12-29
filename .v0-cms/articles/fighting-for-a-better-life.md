@@ -1,13 +1,12 @@
 ---
 title: Fighting for a Better Life
 kicker: Reportage — Boxing in Uganda
-description: >-
-  In a small boxing school in a slum in Uganda, young women fight for a future
-  beyond the ghetto. "Combat sports taught me one thing: I decide what my own
-  life looks like."
+description: 'In a small boxing school in a slum in Uganda, young women fight
+  for a future beyond the ghetto. "Combat sports taught me one thing: I decide
+  what my own life looks like."'
 date: '2026-06-10'
 status: published
-featured: false
+featured: true
 image: /images/mag/img-003.jpg
 pages:
   - /images/mag/img-003.jpg
