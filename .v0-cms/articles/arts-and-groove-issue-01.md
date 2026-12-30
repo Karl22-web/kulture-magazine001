@@ -1,5 +1,5 @@
 ---
-title: Arts & Groove — Issue No. 01
+title: Arts & Groove
 kicker: Issue 01 · June 2026
 description: 'Designing covers with less noise, more soul: a curated selection
   where every note earns its place — raw emotion wrapped in clean visuals.'
