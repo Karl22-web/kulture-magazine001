@@ -9,6 +9,7 @@ featured: true
 image: /v0-cms/articles/1000148285-8dca08.png
 pages:
   - /v0-cms/articles/1000147238-0239d2.png
+  - /v0-cms/articles/1000083201-13c8f7.png
 tags:
   - Music
   - Design
