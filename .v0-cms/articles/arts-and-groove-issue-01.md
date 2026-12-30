@@ -5,6 +5,7 @@ description: 'Designing covers with less noise, more soul: a curated selection
   where every note earns its place — raw emotion wrapped in clean visuals.'
 date: '2026-06-01'
 status: published
+featured: true
 image: /v0-cms/articles/1000148285-8dca08.png
 pages:
   - /images/mag/img-006.png
