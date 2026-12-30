@@ -8,7 +8,7 @@ status: published
 featured: true
 image: /v0-cms/articles/1000148285-8dca08.png
 pages:
-  - /images/mag/img-006.png
+  - /v0-cms/articles/1000147238-0239d2.png
 tags:
   - Music
   - Design
