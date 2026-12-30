@@ -1,14 +1,15 @@
 ---
-title: The Kulture 𓅓 Magazine
-tagline: Sharing & designing visual portfolios — Arts, Film, Photography.
+title: The Kulture𓅓Magazine
+tagline: •Sharing & designing visual portfolios - Arts, Film, Photography.
 heroImage: /images/mag/img-025.jpg
 logo: /images/mag/img-023.jpg
-storyHeading: Kulture 𓅓 Magazine's Story.
-storyLead: >-
+storyHeading: Kulture𓅓Magazine's Story.
+storyLead: ''
+storyBody: >-
   We are a digital sanctuary & virtual gallery that breathes life into the world
   of art, film & photography through evocative images. Pairing stunning visuals
-  drawing you into narrative depths.
-storyBody: >-
+  drawing you into narrative depths. 
+
   A curated haven for evocative aesthetics, art, film stills, and
   narrative-driven photography — attracting like-minded viewers who crave moody,
   artistic visuals and underrepresented creators.
@@ -20,8 +21,7 @@ storyImage: /images/mag/img-007.jpg
 storyImageSecondary: /images/mag/img-011.jpg
 lensCover: /images/mag/img-021.jpg
 grooveHeading: Arts & Groove.
-grooveLead: >-
-  The interplay between music and visual art has long transcended mere
+grooveLead: The interplay between music and visual art has long transcended mere
   coexistence, evolving into a profound integration that defines much of modern
   entertainment.
 grooveBody: >-
@@ -42,3 +42,4 @@ instagram: https://www.instagram.com/kulture_magazne/
 twitter: https://x.com/kulture_magazne
 pinterest: https://pin.it/1Jk7u6ei6
 ---
+
